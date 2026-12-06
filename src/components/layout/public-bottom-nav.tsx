@@ -25,11 +25,10 @@ export function PublicBottomNav({ basePath }: PublicBottomNavProps) {
           const Icon = item.icon;
           return (
             <li key={item.label}>
-              <Link href={item.href} aria-label={item.label} title={item.label} className={cn("group flex h-[62px] flex-col items-center justify-center gap-1 rounded-2xl text-[10px] font-semibold tracking-wide transition-colors", item.active ? "text-brand" : "text-zinc-500 hover:text-ink")}>
+              <Link href={item.href} aria-label={item.label} title={item.label} className={cn("group flex h-[56px] flex-col items-center justify-center rounded-2xl transition-colors", item.active ? "text-brand" : "text-zinc-500 hover:text-ink")}>
                 <span className={cn("grid h-8 w-11 place-items-center rounded-full transition-all duration-300", item.active ? "bg-brand-soft" : "group-hover:bg-zinc-100")}>
                   <Icon className={cn("h-[19px] w-[19px] transition-transform", item.active && "scale-105")} strokeWidth={item.active ? 2.4 : 2} />
                 </span>
-                <span>{item.label}</span>
               </Link>
             </li>
           );

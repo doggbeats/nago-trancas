@@ -215,19 +215,8 @@ export function BookingExperience({ data }: BookingExperienceProps) {
           />
         </div>
 
-        <p
-          className="mt-7 inline-flex animate-fade-up items-center gap-2 rounded-full border border-brand/15 bg-white/70 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-brand shadow-sm backdrop-blur"
-          style={{ animationDelay: "80ms" }}
-        >
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-brand"
-            style={{ backgroundColor: tenant.primaryColor }}
-          />
-          Agenda &amp; horários
-        </p>
-
         <h1
-          className="mt-4 max-w-2xl text-balance animate-fade-up font-display text-[2.4rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl"
+          className="mt-7 max-w-2xl text-balance animate-fade-up font-display text-[2.4rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl"
           style={{ animationDelay: "140ms" }}
         >
           {tenant.name}

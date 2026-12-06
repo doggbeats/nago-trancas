@@ -10,6 +10,7 @@ import {
   Phone,
 } from "lucide-react";
 import { StoreLogo } from "@/components/brand/store-logo";
+import { EstablishmentMap } from "@/components/contact/establishment-map";
 import { PublicBottomNav } from "@/components/layout/public-bottom-nav";
 import { PublicDesktopHeader, PublicFooter } from "@/components/layout/public-header";
 import { getTenantBySlug } from "@/lib/tenant";
@@ -18,6 +19,9 @@ import { formatPhone, whatsappNumber } from "@/lib/utils";
 import { getAdminSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
+
+const DEFAULT_MAP_CENTER: [number, number] = [-15.7939, -47.8828];
+const DEFAULT_MAP_ZOOM = 11;
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -194,6 +198,33 @@ export default async function ContactPage({ params }: Params) {
               </span>
             </div>
           </div>
+
+          <section className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+                  Localização
+                </p>
+                <p className="text-[13px] font-semibold text-ink">
+                  {tenant.address || "Localização em breve"}
+                </p>
+              </div>
+              {mapsUrl ? (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-brand hover:underline"
+                >
+                  Abrir no Maps
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+              ) : null}
+            </div>
+            <div className="relative z-0 h-[300px] w-full sm:h-[380px]">
+              <EstablishmentMap center={DEFAULT_MAP_CENTER} zoom={DEFAULT_MAP_ZOOM} />
+            </div>
+          </section>
 
           <Link href={`${basePath}#agendar`} className="btn-brand mt-6 w-full">
             Agendar meu horário

@@ -4,12 +4,9 @@ import { notFound } from "next/navigation";
 import {
   ArrowRight,
   BadgeCheck,
-  CalendarCheck2,
   CalendarDays,
-  CalendarPlus,
   Check,
   Clock3,
-  Copy,
   MessageCircle,
   ShieldCheck,
   Sparkles,
@@ -23,7 +20,6 @@ import {
   formatDateLong,
   formatDateWithWeekday,
   formatDuration,
-  googleCalendarStamp,
   minutesToTime,
   zonedToUtc,
 } from "@/lib/time";
@@ -37,9 +33,8 @@ type Params = {
   searchParams: Promise<{ novo?: string }>;
 };
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { code } = await params;
-  return { title: `Agendamento ${code.toUpperCase()}` };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: "Agendamento" };
 }
 
 export default async function ConfirmationPage({ params, searchParams }: Params) {
@@ -86,28 +81,11 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
       appointment.priceCents ? `Valor: ${formatCurrency(appointment.priceCents)}` : null,
       `Cliente: ${appointment.customer.name}`,
       `WhatsApp: ${formatPhone(appointment.customer.phone)}`,
-      `Código: ${appointment.code}`,
       tenant.address ? `Local: ${tenant.address}` : null,
     ]
       .filter(Boolean)
       .join("\n"),
   );
-
-  const googleCalendarUrl = (() => {
-    const dates = `${googleCalendarStamp(dateKey, appointment.startMinutes)}/${googleCalendarStamp(
-      dateKey,
-      appointment.endMinutes,
-    )}`;
-    const params = new URLSearchParams({
-      action: "TEMPLATE",
-      text: `${appointment.service.name} — ${tenant.name}`,
-      dates,
-      ctz: tenant.timezone,
-      details: `Código do agendamento: ${appointment.code}\nCliente: ${appointment.customer.name}`,
-      location: [tenant.name, tenant.address].filter(Boolean).join(" — "),
-    });
-    return `https://calendar.google.com/calendar/render?${params.toString()}`;
-  })();
 
   const startUtc = zonedToUtc(dateKey, appointment.startMinutes, tenant.timezone);
   const mapsUrl = tenant.address
@@ -166,7 +144,7 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
                   ? "Este horário não está mais reservado. Se precisar de ajuda, fale com o estabelecimento."
                   : isPending
                     ? "Recebemos seu pedido. O estabelecimento vai confirmar o horário e você poderá acompanhar em Meus horários."
-                    : `${appointment.customer.name.split(" ")[0]}, seu horário está reservado. Guarde o código para consultar ou remarcar.`}
+                    : `${appointment.customer.name.split(" ")[0]}, seu horário está reservado. Acompanhe sua reserva em Meus horários.`}
               </p>
             </div>
           </div>
@@ -236,43 +214,7 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
               />
             </div>
 
-            <div className="mt-4 rounded-2xl border border-dashed border-zinc-300 bg-white px-4 py-3">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
-                Código do agendamento
-              </p>
-              <div className="mt-1 flex items-center justify-between gap-3">
-                <p className="font-mono text-xl font-bold tracking-[0.18em] text-ink">
-                  {appointment.code}
-                </p>
-                <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-[10px] font-bold text-brand">
-                  <Copy className="h-3 w-3" />
-                  Guarde este código
-                </span>
-              </div>
-            </div>
-
             <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {!isCancelled ? (
-                <>
-                  <a
-                    href={googleCalendarUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn-secondary"
-                  >
-                    <CalendarPlus className="h-4 w-4" />
-                    Google Calendar
-                  </a>
-                  <a
-                    href={`/api/bookings/${appointment.code}/calendar`}
-                    className="btn-secondary"
-                  >
-                    <CalendarCheck2 className="h-4 w-4" />
-                    Calendário do dispositivo
-                  </a>
-                </>
-              ) : null}
-
               {tenant.whatsapp ? (
                 <a
                   href={`https://wa.me/${whatsappNumber(tenant.whatsapp)}?text=${whatsappText}`}
@@ -292,7 +234,7 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
             </div>
 
             <div className="mt-6 grid gap-3 rounded-2xl bg-zinc-50 p-4 text-[11.5px] text-muted sm:grid-cols-3">
-              <Step number="01" text="Guarde o código para acessar sua reserva a qualquer momento." />
+              <Step number="01" text="Acesse Meus horários para consultar sua reserva a qualquer momento." />
               <Step number="02" text="Chegue com alguns minutos de antecedência." />
               <Step number="03" text="Precisa remarcar? Use Meus horários ou fale com a loja." />
             </div>

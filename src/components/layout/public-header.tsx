@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Camera, Home, Images, LockKeyhole, MessageCircle, UserRound } from "lucide-react";
+import { Camera, LockKeyhole } from "lucide-react";
 import { StoreLogo } from "@/components/brand/store-logo";
 
 type PublicDesktopHeaderProps = {
@@ -26,10 +26,10 @@ export function PublicDesktopHeader({ tenant }: PublicDesktopHeaderProps) {
           <span className="font-display text-lg font-semibold tracking-tight">{tenant.name}</span>
         </Link>
         <nav aria-label="Navegação principal" className="ml-auto flex items-center gap-1 text-sm font-semibold text-muted">
-          <Link href={basePath} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Home className="h-4 w-4" />Início</Link>
-          <Link href={`${basePath}/galeria`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Images className="h-4 w-4" />Galeria</Link>
-          <Link href={`${basePath}/contato`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><MessageCircle className="h-4 w-4" />Contatos</Link>
-          <Link href="/admin" className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><UserRound className="h-4 w-4" />Entrar</Link>
+          <Link href={basePath} className="rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink">Início</Link>
+          <Link href={`${basePath}/galeria`} className="rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink">Galeria</Link>
+          <Link href={`${basePath}/contato`} className="rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink">Contatos</Link>
+          <Link href="/admin" className="rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink">Entrar</Link>
         </nav>
       </div>
     </header>
