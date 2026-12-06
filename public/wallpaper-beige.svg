@@ -1,0 +1,24 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="160" height="160" fill="#f6efe6"/>
+  <g stroke="#e3d1bb" stroke-width="1.1">
+    <path d="M80 0L160 80L80 160L0 80Z"/>
+    <path d="M0 0L80 80L160 0" opacity="0.55"/>
+    <path d="M0 160L80 80L160 160" opacity="0.55"/>
+  </g>
+  <g stroke="#d8c1a6" stroke-width="1" opacity="0.6">
+    <path d="M80 56L104 80L80 104L56 80Z"/>
+    <path d="M64 24L80 40L96 24"/>
+    <path d="M64 136L80 120L96 136"/>
+  </g>
+  <g fill="#cbb08f" opacity="0.4">
+    <circle cx="80" cy="80" r="2.6"/>
+    <circle cx="0" cy="0" r="2.2"/>
+    <circle cx="160" cy="0" r="2.2"/>
+    <circle cx="0" cy="160" r="2.2"/>
+    <circle cx="160" cy="160" r="2.2"/>
+    <circle cx="80" cy="0" r="1.6"/>
+    <circle cx="0" cy="80" r="1.6"/>
+    <circle cx="160" cy="80" r="1.6"/>
+    <circle cx="80" cy="160" r="1.6"/>
+  </g>
+</svg>

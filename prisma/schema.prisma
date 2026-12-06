@@ -1,0 +1,277 @@
+// Prisma schema — plataforma de agendamento multiempresa
+// PostgreSQL + Prisma ORM
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  OWNER
+  STAFF
+}
+
+enum PlanTier {
+  STARTER
+  PRO
+  SCALE
+}
+
+enum PlanStatus {
+  TRIAL
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+enum NotificationType {
+  BOOKING_CONFIRMATION
+  REMINDER
+  CANCELLATION
+  RESCHEDULE
+}
+
+enum NotificationChannel {
+  WHATSAPP
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum RescheduleStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Establishment {
+  id           String  @id @default(cuid())
+  slug         String  @unique
+  name         String
+  tagline      String  @default("Escolha seu horário e agende de forma rápida.")
+  description  String?
+  logoUrl      String?
+  primaryColor String  @default("#7028D8")
+  secondaryColor String @default("#8B5CF6")
+  softColor    String  @default("#F3EDFF")
+
+  phone        String?
+  whatsapp     String?
+  address      String?
+  instagram    String?
+  timezone     String  @default("America/Sao_Paulo")
+
+  slotIntervalMinutes    Int @default(30)
+  minAdvanceMinutes      Int @default(120)
+  maxAdvanceDays         Int @default(60)
+  cancellationWindowHours Int @default(4)
+  autoConfirm            Boolean @default(false)
+  reminderHoursBefore    Int @default(24)
+
+  plan       PlanTier   @default(STARTER)
+  planStatus PlanStatus @default(TRIAL)
+  isDemo     Boolean    @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users              User[]
+  services           Service[]
+  businessHours      BusinessHours[]
+  blockedDates       BlockedDate[]
+  blockedSlots       BlockedSlot[]
+  appointments       Appointment[]
+  customers          Customer[]
+  notifications      Notification[]
+  rescheduleRequests RescheduleRequest[]
+
+  @@index([createdAt])
+}
+
+model User {
+  id             String   @id @default(cuid())
+  establishmentId String
+  name           String
+  email          String   @unique
+  passwordHash   String
+  role           UserRole @default(OWNER)
+  active         Boolean  @default(true)
+  lastLoginAt    DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+
+  @@index([establishmentId])
+}
+
+model Service {
+  id              String  @id @default(cuid())
+  establishmentId String
+  name            String
+  description     String?
+  durationMinutes Int
+  priceCents      Int?
+  imageUrl        String?
+  active          Boolean @default(true)
+  sortOrder       Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  appointments  Appointment[]
+
+  @@index([establishmentId, active, sortOrder])
+}
+
+model BusinessHours {
+  id              String  @id @default(cuid())
+  establishmentId String
+  weekday         Int // 0 = domingo ... 6 = sábado
+  isOpen          Boolean @default(true)
+  openMinutes     Int     @default(540) // 09:00
+  closeMinutes    Int     @default(1140) // 19:00
+  breakStartMinutes Int?
+  breakEndMinutes   Int?
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+
+  @@unique([establishmentId, weekday])
+  @@index([establishmentId])
+}
+
+model BlockedDate {
+  id              String   @id @default(cuid())
+  establishmentId String
+  date            DateTime @db.Date
+  reason          String?
+  createdAt       DateTime @default(now())
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+
+  @@unique([establishmentId, date])
+  @@index([establishmentId, date])
+}
+
+model BlockedSlot {
+  id              String   @id @default(cuid())
+  establishmentId String
+  date            DateTime @db.Date
+  startMinutes    Int
+  endMinutes      Int
+  reason          String?
+  createdAt       DateTime @default(now())
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+
+  @@index([establishmentId, date])
+}
+
+model Customer {
+  id              String  @id @default(cuid())
+  establishmentId String
+  name            String
+  phone           String // somente dígitos
+  email           String?
+  notes           String?
+  marketingOptIn  Boolean @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  appointments  Appointment[]
+  rescheduleRequests RescheduleRequest[]
+
+  @@unique([establishmentId, phone])
+  @@index([establishmentId, name])
+}
+
+model Appointment {
+  id              String   @id @default(cuid())
+  code            String   @unique
+  establishmentId String
+  serviceId       String
+  customerId      String
+  date            DateTime @db.Date
+  startMinutes    Int
+  endMinutes      Int
+  status          AppointmentStatus @default(PENDING)
+  priceCents      Int?
+  notes           String?
+  source          String   @default("PUBLIC") // PUBLIC | ADMIN | SEED
+  canceledAt      DateTime?
+  cancelReason    String?
+  reminderSentAt  DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  service       Service       @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  customer      Customer      @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  notifications Notification[]
+  rescheduleRequests RescheduleRequest[]
+
+  @@index([establishmentId, date, status])
+  @@index([establishmentId, customerId])
+  @@index([customerId])
+  @@index([serviceId])
+}
+
+model RescheduleRequest {
+  id              String   @id @default(cuid())
+  establishmentId String
+  appointmentId   String
+  customerId      String
+  requestedDate   DateTime @db.Date
+  requestedStartMinutes Int
+  message         String?
+  status          RescheduleStatus @default(PENDING)
+  createdAt       DateTime @default(now())
+  resolvedAt      DateTime?
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  appointment   Appointment   @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  customer      Customer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([establishmentId, status])
+  @@index([appointmentId])
+  @@index([customerId])
+}
+
+model Notification {
+  id              String   @id @default(cuid())
+  establishmentId String
+  appointmentId   String?
+  type            NotificationType
+  channel         NotificationChannel @default(WHATSAPP)
+  status          NotificationStatus  @default(PENDING)
+  recipient       String
+  message         String
+  providerRef     String?
+  error           String?
+  sentAt          DateTime?
+  createdAt       DateTime @default(now())
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  appointment   Appointment?  @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  @@index([establishmentId, createdAt])
+  @@index([appointmentId])
+}
