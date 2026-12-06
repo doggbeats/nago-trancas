@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clock3, Home, Images, Sparkles, UserRound } from "lucide-react";
+import { Home, Images, MessageCircle, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type PublicBottomNavProps = {
@@ -13,9 +13,8 @@ export function PublicBottomNav({ basePath }: PublicBottomNavProps) {
   const pathname = usePathname();
   const items = [
     { label: "Início", href: basePath, icon: Home, active: pathname === basePath || pathname === "/" },
-    { label: "Serviços", href: `${basePath}#servicos`, icon: Sparkles, active: false },
     { label: "Galeria", href: `${basePath}/galeria`, icon: Images, active: pathname === `${basePath}/galeria` },
-    { label: "Horários", href: `${basePath}#horarios`, icon: Clock3, active: false },
+    { label: "Contatos", href: `${basePath}/contato`, icon: MessageCircle, active: pathname === `${basePath}/contato` },
     { label: "Entrar", href: "/admin", icon: UserRound, active: pathname.startsWith("/admin") },
   ];
 
