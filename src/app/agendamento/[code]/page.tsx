@@ -27,7 +27,7 @@ import {
   minutesToTime,
   zonedToUtc,
 } from "@/lib/time";
-import { formatCurrency, whatsappNumber } from "@/lib/utils";
+import { formatCurrency, formatPhone, whatsappNumber } from "@/lib/utils";
 import { getAdminSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
@@ -74,9 +74,23 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
   };
 
   const whatsappText = encodeURIComponent(
-    `Olá! Tenho um agendamento de ${appointment.service.name} em ${formatDateWithWeekday(
-      dateKey,
-    )} às ${minutesToTime(appointment.startMinutes)}. Código: ${appointment.code}.`,
+    [
+      `Olá! Quero confirmar meu agendamento na ${tenant.name}.`,
+      "",
+      `Serviço: ${appointment.service.name}`,
+      `Data: ${formatDateWithWeekday(dateKey)}`,
+      `Horário: ${minutesToTime(appointment.startMinutes)} às ${minutesToTime(
+        appointment.endMinutes,
+      )}`,
+      `Duração: ${formatDuration(appointment.service.durationMinutes)}`,
+      appointment.priceCents ? `Valor: ${formatCurrency(appointment.priceCents)}` : null,
+      `Cliente: ${appointment.customer.name}`,
+      `WhatsApp: ${formatPhone(appointment.customer.phone)}`,
+      `Código: ${appointment.code}`,
+      tenant.address ? `Local: ${tenant.address}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n"),
   );
 
   const googleCalendarUrl = (() => {
@@ -267,7 +281,7 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
                   className="btn-secondary"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Falar pelo WhatsApp
+                  Confirmar pelo WhatsApp
                 </a>
               ) : null}
 

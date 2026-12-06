@@ -17,7 +17,7 @@ const slug = process.env.SETUP_SLUG;
 const adminEmail = process.env.SETUP_ADMIN_EMAIL;
 const adminPassword = process.env.SETUP_ADMIN_PASSWORD;
 const adminName = process.env.SETUP_ADMIN_NAME ?? "Administrador";
-const whatsapp = process.env.SETUP_WHATSAPP ?? null;
+const whatsapp = process.env.SETUP_WHATSAPP ?? "61981494548";
 
 if (!slug || !adminEmail || !adminPassword) {
   throw new Error("Defina SETUP_SLUG, SETUP_ADMIN_EMAIL e SETUP_ADMIN_PASSWORD.");
@@ -90,11 +90,15 @@ const openWeekdays = [2, 3, 4, 5, 6];
 
 const establishment = await prisma.establishment.upsert({
   where: { slug },
-  update: { name: "Nagô Tranças", whatsapp },
+  update: {
+    name: "Nagô Tranças",
+    whatsapp,
+    tagline: "Tranças no seu tempo, conversa boa e acabamento impecável. Agende seu horário.",
+  },
   create: {
     slug,
     name: "Nagô Tranças",
-    tagline: "Tranças com calma, conversa e acabamento caprichado. Marque seu horário.",
+    tagline: "Tranças no seu tempo, conversa boa e acabamento impecável. Agende seu horário.",
     description:
       "Estúdio dedicado a tranças africanas e penteados afro. Atendimento individual, com tempo reservado só para você.",
     logoUrl: "/raiz1.jpeg",

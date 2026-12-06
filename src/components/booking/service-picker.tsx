@@ -59,13 +59,13 @@ export function ServicePicker({
               }}
             >
               {service.imageUrl ? (
-                <div className="relative h-[88px] w-[88px] shrink-0 overflow-hidden rounded-xl bg-zinc-100 sm:-mx-3.5 sm:-mt-3.5 sm:mb-3 sm:h-auto sm:w-auto sm:aspect-[16/10] sm:rounded-none">
+                <div className="relative h-[108px] w-[84px] shrink-0 overflow-hidden rounded-xl bg-zinc-100 sm:-mx-3.5 sm:-mt-3.5 sm:mb-3 sm:h-auto sm:w-auto sm:aspect-[16/10] sm:rounded-none">
                   <Image
                     src={service.imageUrl}
                     alt={`Serviço ${service.name}`}
                     fill
-                    sizes="(max-width: 640px) 88px, (max-width: 1024px) 45vw, 270px"
-                    className="object-cover object-[center_30%] transition duration-500 group-hover:scale-[1.04]"
+                    sizes="(max-width: 640px) 84px, (max-width: 1024px) 45vw, 270px"
+                    className="object-cover object-top transition duration-500 group-hover:scale-[1.04] sm:object-[center_30%]"
                   />
                   <span className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-10 bg-gradient-to-t from-black/20 to-transparent sm:block" />
                 </div>

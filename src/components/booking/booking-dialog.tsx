@@ -166,6 +166,9 @@ export function BookingDialog({
             className="mt-4 rounded-2xl border border-brand/10 p-4"
             style={{ backgroundColor: tenant.softColor }}
           >
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-brand">
+              Resumo do agendamento
+            </p>
             <div className="flex items-start gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm">
                 <Sparkles className="h-4.5 w-4.5" />
@@ -188,6 +191,12 @@ export function BookingDialog({
                     {servicePrice ? formatCurrency(servicePrice) : "A combinar"}
                   </span>
                 </div>
+                {tenant.address ? (
+                  <p className="mt-1.5 flex items-start gap-1 text-[11px] text-muted">
+                    <MapPin className="mt-0.5 h-3 w-3 shrink-0" />
+                    {tenant.address}
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>

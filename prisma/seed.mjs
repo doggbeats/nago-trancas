@@ -72,7 +72,7 @@ async function createAurora() {
     data: {
       slug: "studio-aurora",
       name: "Studio Aurora",
-      tagline: "Tranças com calma, conversa e acabamento caprichado. Marque seu horário.",
+      tagline: "Tranças no seu tempo, conversa boa e acabamento impecável. Agende seu horário.",
       description:
         "Um estúdio pequeno em Pinheiros, dedicado a tranças africanas e penteados afro. O atendimento é individual e o tempo é reservado só para você — sem correria.",
       logoUrl: "/raiz1.jpeg",
@@ -80,7 +80,7 @@ async function createAurora() {
       secondaryColor: "#A17C5B",
       softColor: "#F3E9DD",
       phone: "1134567890",
-      whatsapp: "11988887777",
+      whatsapp: "61981494548",
       address: "Rua Harmonia, 482 — Pinheiros, São Paulo",
       instagram: "@studioaurora",
       timezone: "America/Sao_Paulo",
