@@ -188,3 +188,29 @@ export function relativeDayLabel(dateKey: DateKey, todayKey: DateKey): string {
   if (dateKey === addDaysKey(todayKey, 1)) return "Amanhã";
   return formatDateShort(dateKey);
 }
+
+/** Distância aproximada entre dois instantes, em texto curto (pt-BR). */
+export function formatRelativeTime(from: Date, to: Date = new Date()): string {
+  const diffMs = to.getTime() - from.getTime();
+  if (diffMs < 60_000) return "agora";
+
+  const minutes = Math.floor(diffMs / 60_000);
+  if (minutes < 60) return `há ${minutes} min`;
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `há ${hours} h`;
+
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `há ${days} d`;
+
+  const months = Math.floor(days / 30);
+  if (months < 12) return `há ${months} ${months === 1 ? "mês" : "meses"}`;
+
+  const years = Math.floor(days / 365);
+  return `há ${years} ${years === 1 ? "ano" : "anos"}`;
+}
+
+/** Indica se um instante ocorreu há menos de `withinMinutes` minutos. */
+export function isRecentInstant(value: Date, withinMinutes: number, now = new Date()): boolean {
+  return now.getTime() - value.getTime() < withinMinutes * 60_000;
+}

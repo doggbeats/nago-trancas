@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  BellRing,
   CalendarCheck2,
   CalendarClock,
   CircleDollarSign,
@@ -13,6 +14,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/admin-shell";
+import { AdminLiveRefresh } from "@/components/admin/admin-live-refresh";
 import { MiniActionForm } from "@/components/admin/action-form";
 import { requireAdmin } from "@/lib/session";
 import { prisma } from "@/lib/db";
@@ -20,6 +22,8 @@ import {
   currentMonthInTimeZone,
   formatDateNumeric,
   formatDateWithWeekday,
+  formatRelativeTime,
+  isRecentInstant,
   minutesToTime,
   monthLabel,
   parseDateKey,
@@ -58,6 +62,8 @@ export default async function AdminDashboardPage() {
     totalCustomers,
     activeServices,
     pendingRequests,
+    recentAppointments,
+    appointmentStats,
     topServicesRaw,
     serviceNames,
   ] = await Promise.all([
@@ -100,6 +106,17 @@ export default async function AdminDashboardPage() {
       orderBy: { createdAt: "asc" },
       take: 5,
     }),
+    prisma.appointment.findMany({
+      where: { establishmentId: establishment.id },
+      include: { service: true, customer: true },
+      orderBy: { createdAt: "desc" },
+      take: 6,
+    }),
+    prisma.appointment.aggregate({
+      where: { establishmentId: establishment.id },
+      _count: { _all: true },
+      _max: { createdAt: true, updatedAt: true },
+    }),
     prisma.appointment.groupBy({
       by: ["serviceId"],
       where: {
@@ -133,6 +150,15 @@ export default async function AdminDashboardPage() {
   }));
   const topServiceMax = Math.max(1, ...topServices.map((item) => item.count));
 
+  const newestRecent = recentAppointments[0] ?? null;
+  const showNewBookingAlert =
+    newestRecent !== null && isRecentInstant(newestRecent.createdAt, 60);
+  const liveSignature = [
+    appointmentStats._count._all,
+    appointmentStats._max.createdAt?.getTime() ?? 0,
+    appointmentStats._max.updatedAt?.getTime() ?? 0,
+  ].join(":");
+
   const firstName = user.name.split(" ")[0];
 
   return (
@@ -147,6 +173,30 @@ export default async function AdminDashboardPage() {
           </Link>
         }
       />
+
+      {newestRecent && showNewBookingAlert ? (
+        <div className="-mt-1 mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-brand/25 bg-brand-soft/60 px-4 py-3">
+          <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-white">
+            <BellRing className="h-5 w-5" />
+            <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-emerald-500 ring-2 ring-white" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] font-bold text-ink">
+              Novo agendamento: {newestRecent.customer.name}
+            </p>
+            <p className="text-[11.5px] text-muted">
+              {newestRecent.service.name} ·{" "}
+              {formatDateNumeric(newestRecent.date.toISOString().slice(0, 10))} às{" "}
+              {minutesToTime(newestRecent.startMinutes)} · criado{" "}
+              {formatRelativeTime(newestRecent.createdAt)}
+            </p>
+          </div>
+          <Link href="/admin/agendamentos" className="btn-brand !h-9 !px-4 text-[12px]">
+            Ver agendamentos
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard
@@ -180,6 +230,76 @@ export default async function AdminDashboardPage() {
           href="/admin/clientes"
         />
       </div>
+
+      <section className="card mt-4 p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="section-label">Tempo real</p>
+            <h2 className="mt-1 font-display text-xl font-semibold">Agendamentos recentes</h2>
+            <p className="mt-1 text-[12px] text-muted">
+              Novos agendamentos aparecem aqui automaticamente.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <AdminLiveRefresh initialSignature={liveSignature} />
+            <Link href="/admin/agendamentos" className="btn-ghost !h-9 text-brand">
+              Ver todos
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        {recentAppointments.length === 0 ? (
+          <div className="mt-4 rounded-2xl border border-dashed border-line bg-zinc-50/70 px-5 py-8 text-center">
+            <CalendarCheck2 className="mx-auto h-7 w-7 text-zinc-300" />
+            <p className="mt-2 text-[12.5px] font-semibold">Nenhum agendamento ainda</p>
+            <p className="mt-1 text-[11.5px] text-muted">
+              Assim que um cliente reservar, o registro aparece aqui em tempo real.
+            </p>
+          </div>
+        ) : (
+          <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+            {recentAppointments.map((appointment) => {
+              const isNew = isRecentInstant(appointment.createdAt, 60);
+              return (
+                <li
+                  key={appointment.id}
+                  className={`rounded-2xl border p-3.5 ${
+                    isNew ? "border-brand/30 bg-brand-soft/40" : "border-line bg-white"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="truncate text-[13px] font-bold">{appointment.customer.name}</p>
+                      <p className="truncate text-[11px] text-muted">{appointment.service.name}</p>
+                    </div>
+                    {isNew ? (
+                      <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
+                        Novo
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink">
+                      <CalendarClock className="h-3.5 w-3.5 text-brand" />
+                      {formatDateNumeric(appointment.date.toISOString().slice(0, 10))} ·{" "}
+                      {minutesToTime(appointment.startMinutes)}
+                    </span>
+                    <span
+                      className={`badge ${STATUS_TONES[appointment.status as AppointmentStatusValue]}`}
+                    >
+                      {STATUS_LABELS[appointment.status as AppointmentStatusValue]}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[10px] text-zinc-400">
+                    Criado {formatRelativeTime(appointment.createdAt)}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-12">
         <section className="card p-5 lg:col-span-7">
