@@ -13,6 +13,7 @@ import {
   createCustomerSessionToken,
   setAdminSessionCookie,
   setCustomerSessionCookie,
+  setLastBookingCookie,
 } from "@/lib/session";
 import { customerLookupSchema, loginSchema } from "@/lib/validation";
 import { normalizeCode, normalizePhone } from "@/lib/utils";
@@ -130,6 +131,7 @@ export async function customerAccessAction(
     name: appointment.customer.name,
   });
   await setCustomerSessionCookie(token);
+  await setLastBookingCookie(appointment.code);
 
   redirect("/minha-conta");
 }

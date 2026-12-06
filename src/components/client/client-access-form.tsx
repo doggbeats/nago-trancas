@@ -9,9 +9,10 @@ const initialState: AuthActionState = {};
 
 type ClientAccessFormProps = {
   demoHint?: { phone: string; code: string } | null;
+  defaultCode?: string | null;
 };
 
-export function ClientAccessForm({ demoHint }: ClientAccessFormProps) {
+export function ClientAccessForm({ demoHint, defaultCode }: ClientAccessFormProps) {
   const [state, formAction, pending] = useActionState(customerAccessAction, initialState);
 
   return (
@@ -59,6 +60,7 @@ export function ClientAccessForm({ demoHint }: ClientAccessFormProps) {
               autoCapitalize="characters"
               autoComplete="one-time-code"
               maxLength={20}
+              defaultValue={defaultCode ?? ""}
               required
             />
           </div>

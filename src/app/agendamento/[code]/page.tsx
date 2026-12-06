@@ -13,6 +13,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { StoreLogo } from "@/components/brand/store-logo";
+import { RememberBooking } from "@/components/booking/remember-booking";
 import { PublicBottomNav } from "@/components/layout/public-bottom-nav";
 import { PublicDesktopHeader, PublicFooter } from "@/components/layout/public-header";
 import { getAppointmentByCode } from "@/lib/bookings";
@@ -96,6 +97,7 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
 
   return (
     <div className="min-h-dvh bg-wallpaper">
+      <RememberBooking code={appointment.code} />
       <PublicDesktopHeader tenant={publicHeaderTenant} />
       <main className="mx-auto w-full max-w-3xl px-4 pb-28 pt-6 sm:px-6 sm:pt-10 lg:pb-16">
         <div className="card overflow-hidden">

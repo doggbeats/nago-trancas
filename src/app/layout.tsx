@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
+import { MyBookingLink } from "@/components/booking/my-booking-link";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="pt-BR"
       className={`${montserrat.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-canvas font-sans text-ink">{children}</body>
+      <body className="min-h-full bg-canvas font-sans text-ink">
+        {children}
+        <MyBookingLink />
+      </body>
     </html>
   );
 }

@@ -18,11 +18,11 @@ import {
 } from "@/components/client/client-appointment-card";
 import { StoreLogo } from "@/components/brand/store-logo";
 import { logoutCustomerAction } from "@/app/actions/auth";
-import { getCustomerAppointments } from "@/lib/bookings";
+import { getAppointmentByCode, getCustomerAppointments } from "@/lib/bookings";
 import { prisma } from "@/lib/db";
-import { getCurrentCustomer } from "@/lib/session";
+import { getCurrentCustomer, getLastBookingCode } from "@/lib/session";
 import { getDefaultTenant } from "@/lib/tenant";
-import { todayKeyInTimeZone, zonedToUtc } from "@/lib/time";
+import { formatDateWithWeekday, todayKeyInTimeZone, zonedToUtc } from "@/lib/time";
 import { formatPhone, initials, type AppointmentStatusValue } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -44,6 +44,11 @@ export default async function MyAppointmentsPage() {
           where: { code: "AURORA01" },
           include: { customer: true },
         })
+      : null;
+
+    const lastBookingCode = await getLastBookingCode();
+    const lastAppointment = lastBookingCode
+      ? await getAppointmentByCode(lastBookingCode)
       : null;
 
     return (
@@ -79,9 +84,31 @@ export default async function MyAppointmentsPage() {
                 Acesso protegido
               </span>
             </div>
+
+            {lastAppointment ? (
+              <Link
+                href={`/agendamento/${lastAppointment.code}`}
+                className="mt-5 flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 text-left transition hover:border-zinc-300 hover:shadow-sm"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
+                  <CalendarCheck2 className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
+                    Salvo neste dispositivo
+                  </span>
+                  <span className="block truncate text-[13px] font-bold text-ink">
+                    {lastAppointment.service.name} ·{" "}
+                    {formatDateWithWeekday(lastAppointment.date.toISOString().slice(0, 10))}
+                  </span>
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted" />
+              </Link>
+            ) : null}
           </div>
 
           <ClientAccessForm
+            defaultCode={lastBookingCode}
             demoHint={
               demoAppointment
                 ? { phone: demoAppointment.customer.phone, code: demoAppointment.code }

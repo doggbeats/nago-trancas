@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { createBooking, BookingError } from "@/lib/bookings";
 import { createCustomerSessionToken } from "@/lib/session";
+import { LAST_BOOKING_COOKIE, LAST_BOOKING_MAX_AGE } from "@/lib/last-booking";
 import { clientIpFromHeaders, isSameOrigin, rateLimit } from "@/lib/rate-limit";
 import { bookingSchema } from "@/lib/validation";
 
@@ -63,6 +64,15 @@ export async function POST(request: Request) {
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24 * 30,
+    });
+
+    response.cookies.set(LAST_BOOKING_COOKIE, appointment.code, {
+      httpOnly: false,
+      secure:
+        process.env.SESSION_COOKIE_SECURE === "true" || process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: LAST_BOOKING_MAX_AGE,
     });
 
     return response;

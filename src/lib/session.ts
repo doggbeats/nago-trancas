@@ -5,6 +5,11 @@ import { redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
 import type { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/db";
+import {
+  LAST_BOOKING_COOKIE,
+  LAST_BOOKING_MAX_AGE,
+} from "@/lib/last-booking";
+import { normalizeCode } from "@/lib/utils";
 
 const ADMIN_COOKIE = "agenda_admin";
 const CLIENT_COOKIE = "agenda_client";
@@ -204,6 +209,30 @@ export async function getCurrentCustomer() {
     where: { id: session.customerId, establishmentId: session.establishmentId },
     include: { establishment: true },
   });
+}
+
+/* -------------------------------------------------------------------------- */
+/*                          ÚLTIMO AGENDAMENTO SALVO                          */
+/* -------------------------------------------------------------------------- */
+
+/** Guarda o código do último agendamento para consulta sem login. */
+export async function setLastBookingCookie(code: string): Promise<void> {
+  const store = await cookies();
+  store.set(LAST_BOOKING_COOKIE, normalizeCode(code), {
+    httpOnly: false,
+    secure: cookieSecure(),
+    sameSite: "lax",
+    path: "/",
+    maxAge: LAST_BOOKING_MAX_AGE,
+  });
+}
+
+export async function getLastBookingCode(): Promise<string | null> {
+  const store = await cookies();
+  const code = store.get(LAST_BOOKING_COOKIE)?.value;
+  if (!code) return null;
+  const normalized = normalizeCode(code);
+  return normalized.length > 0 ? normalized : null;
 }
 
 export async function requireCustomer() {
