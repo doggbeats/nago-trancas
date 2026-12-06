@@ -33,8 +33,8 @@ export default async function StudioGalleryPage({ params }: Params) {
       <main className="bottom-nav-space px-4 pb-8 pt-7 sm:px-6 sm:pt-10 lg:pb-12">
         <CardCarousel
           images={studioGalleryImages}
-          title="Trabalhos do estúdio"
-          description="Explore os estilos e toque na foto para ampliá-la."
+          title="Explore os estilos"
+          description="Toque em uma foto para ampliar e se inspirar."
           accentColor={tenant.primaryColor}
         />
       </main>
