@@ -1,7 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { LAST_BOOKING_COOKIE, LAST_BOOKING_MAX_AGE } from "@/lib/last-booking";
 
 const ADMIN_COOKIE = "agenda_admin";
 const CLIENT_COOKIE = "agenda_client";
+const BOOKING_PAGE = /^\/agendamento\/([^/]+)\/?$/;
 
 /**
  * Proteção de borda: evita que páginas protegidas comecem a renderizar (streaming)
@@ -10,6 +12,26 @@ const CLIENT_COOKIE = "agenda_client";
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const bookingMatch = pathname.match(BOOKING_PAGE);
+  if (bookingMatch) {
+    const code = decodeURIComponent(bookingMatch[1])
+      .replace(/[^a-zA-Z0-9]/g, "")
+      .toUpperCase();
+    const response = NextResponse.next();
+
+    if (code) {
+      response.cookies.set(LAST_BOOKING_COOKIE, code, {
+        httpOnly: false,
+        secure: request.nextUrl.protocol === "https:",
+        sameSite: "lax",
+        path: "/",
+        maxAge: LAST_BOOKING_MAX_AGE,
+      });
+    }
+
+    return response;
+  }
 
   if (pathname === "/admin/login") {
     return NextResponse.next();
@@ -37,5 +59,11 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/perfil", "/perfil/:path*"],
+  matcher: [
+    "/admin",
+    "/admin/:path*",
+    "/perfil",
+    "/perfil/:path*",
+    "/agendamento/:path*",
+  ],
 };

@@ -55,7 +55,7 @@ const SECTIONS = [
   {
     icon: Cookie,
     title: "Cookies e sessão",
-    body: "Usamos cookies httpOnly apenas para manter sua sessão de acesso segura, sem rastreamento publicitário. Você pode sair do dispositivo a qualquer momento na área do cliente ou no painel do estabelecimento.",
+    body: "Usamos cookies essenciais para manter sua sessão segura e lembrar o último agendamento consultado neste dispositivo, sem rastreamento publicitário. Essa referência também pode ficar no armazenamento local do navegador. Você pode sair da área do cliente a qualquer momento ou limpar os cookies nas configurações do navegador.",
   },
   {
     icon: Lock,
