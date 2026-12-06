@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Camera, Clock3, Home, Images, LayoutDashboard, LockKeyhole, Sparkles } from "lucide-react";
+import { Camera, Clock3, Home, Images, LockKeyhole, Sparkles, UserRound } from "lucide-react";
 import { StoreLogo } from "@/components/brand/store-logo";
 
 type PublicDesktopHeaderProps = {
@@ -30,7 +30,7 @@ export function PublicDesktopHeader({ tenant }: PublicDesktopHeaderProps) {
           <Link href={`${basePath}#servicos`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Sparkles className="h-4 w-4" />Serviços</Link>
           {tenant.slug === "studio-aurora" ? <Link href={`${basePath}/galeria`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Images className="h-4 w-4" />Galeria</Link> : null}
           <Link href={`${basePath}#horarios`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Clock3 className="h-4 w-4" />Horários</Link>
-          <Link href="/admin" aria-label="Painel de admin" title="Painel de admin" className="grid h-10 w-10 place-items-center rounded-xl transition hover:bg-zinc-100 hover:text-ink"><LayoutDashboard className="h-5 w-5" /></Link>
+          <Link href="/admin" aria-label="Entrar no painel" title="Entrar no painel" className="grid h-10 w-10 place-items-center rounded-xl transition hover:bg-zinc-100 hover:text-ink"><UserRound className="h-5 w-5" /></Link>
         </nav>
       </div>
     </header>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clock3, Home, Images, LayoutDashboard, Sparkles } from "lucide-react";
+import { Clock3, Home, Images, Sparkles, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type PublicBottomNavProps = {
@@ -18,7 +18,7 @@ export function PublicBottomNav({ basePath }: PublicBottomNavProps) {
       ? [{ label: "Galeria", href: `${basePath}/galeria`, icon: Images, active: pathname === `${basePath}/galeria` }]
       : []),
     { label: "Horários", href: `${basePath}#horarios`, icon: Clock3, active: false },
-    { label: "Painel de admin", href: "/admin", icon: LayoutDashboard, active: pathname.startsWith("/admin") },
+    { label: "Entrar", href: "/admin", icon: UserRound, active: pathname.startsWith("/admin") },
   ];
 
   return (
@@ -32,7 +32,7 @@ export function PublicBottomNav({ basePath }: PublicBottomNavProps) {
                 <span className={cn("grid h-8 w-11 place-items-center rounded-full transition-all duration-300", item.active ? "bg-brand-soft" : "group-hover:bg-zinc-100")}>
                   <Icon className={cn("h-[19px] w-[19px] transition-transform", item.active && "scale-105")} strokeWidth={item.active ? 2.4 : 2} />
                 </span>
-                {item.label === "Painel de admin" ? null : <span>{item.label}</span>}
+                <span>{item.label}</span>
               </Link>
             </li>
           );
