@@ -28,7 +28,7 @@ export function PublicDesktopHeader({ tenant }: PublicDesktopHeaderProps) {
         <nav aria-label="Navegação principal" className="ml-auto flex items-center gap-1 text-sm font-semibold text-muted">
           <Link href={basePath} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Home className="h-4 w-4" />Início</Link>
           <Link href={`${basePath}#servicos`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Sparkles className="h-4 w-4" />Serviços</Link>
-          {tenant.slug === "studio-aurora" ? <Link href={`${basePath}/galeria`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Images className="h-4 w-4" />Galeria</Link> : null}
+          <Link href={`${basePath}/galeria`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Images className="h-4 w-4" />Galeria</Link>
           <Link href={`${basePath}#horarios`} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink"><Clock3 className="h-4 w-4" />Horários</Link>
           <Link href="/admin" aria-label="Entrar no painel" title="Entrar no painel" className="grid h-10 w-10 place-items-center rounded-xl transition hover:bg-zinc-100 hover:text-ink"><UserRound className="h-5 w-5" /></Link>
         </nav>

@@ -13,7 +13,7 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const tenant = await getTenantBySlug(slug);
-  if (!tenant || slug !== "studio-aurora") notFound();
+  if (!tenant) notFound();
   return {
     title: `Galeria · ${tenant.name}`,
     description: `Veja os trabalhos e estilos do ${tenant.name}.`,
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function StudioGalleryPage({ params }: Params) {
   const { slug } = await params;
   const tenant = await getTenantBySlug(slug);
-  if (!tenant || slug !== "studio-aurora") notFound();
+  if (!tenant) notFound();
 
   const basePath = `/b/${tenant.slug}`;
 

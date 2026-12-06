@@ -14,9 +14,7 @@ export function PublicBottomNav({ basePath }: PublicBottomNavProps) {
   const items = [
     { label: "Início", href: basePath, icon: Home, active: pathname === basePath || pathname === "/" },
     { label: "Serviços", href: `${basePath}#servicos`, icon: Sparkles, active: false },
-    ...(basePath.endsWith("/studio-aurora")
-      ? [{ label: "Galeria", href: `${basePath}/galeria`, icon: Images, active: pathname === `${basePath}/galeria` }]
-      : []),
+    { label: "Galeria", href: `${basePath}/galeria`, icon: Images, active: pathname === `${basePath}/galeria` },
     { label: "Horários", href: `${basePath}#horarios`, icon: Clock3, active: false },
     { label: "Entrar", href: "/admin", icon: UserRound, active: pathname.startsWith("/admin") },
   ];
