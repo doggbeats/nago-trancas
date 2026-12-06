@@ -216,20 +216,20 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
               />
             </div>
 
-            <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <div className="mt-5 grid gap-2.5">
               {tenant.whatsapp ? (
                 <a
                   href={`https://wa.me/${whatsappNumber(tenant.whatsapp)}?text=${whatsappText}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-secondary"
+                  className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-brand px-5 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(122,82,48,0.85)] transition hover:bg-brand-dark active:scale-[0.99]"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-5 w-5" />
                   Confirmar pelo WhatsApp
                 </a>
               ) : null}
 
-              <Link href="/minha-conta" className="btn-brand">
+              <Link href="/minha-conta" className="btn-secondary">
                 Consultar meus agendamentos
                 <ArrowRight className="h-4 w-4" />
               </Link>
