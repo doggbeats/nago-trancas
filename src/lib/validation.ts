@@ -87,6 +87,19 @@ export const serviceSchema = z.object({
   active: z.boolean().optional().default(true),
 });
 
+export const galleryModelSchema = z.object({
+  id: z.string().optional(),
+  name: z.string().trim().min(2, "Informe o nome do modelo.").max(60, "Nome muito longo."),
+});
+
+export const galleryPhotoSchema = z.object({
+  id: z.string().optional(),
+  modelId: z.string().trim().min(1, "Escolha o modelo."),
+  gender: z.enum(["FEMININO", "MASCULINO"], { error: "Escolha o gênero." }),
+  alt: z.string().trim().max(160, "Descrição muito longa.").optional().default(""),
+  active: z.boolean().optional().default(true),
+});
+
 export const businessHoursSchema = z.object({
   weekday: z.coerce.number().int().min(0).max(6),
   isOpen: z.boolean(),

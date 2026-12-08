@@ -1,13 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
-import { ArrowRight, Loader2, LockKeyhole, Mail } from "lucide-react";
+import { useActionState, useState } from "react";
+import { ArrowRight, Eye, EyeOff, Loader2, LockKeyhole, Mail } from "lucide-react";
 import { loginAdminAction, type AuthActionState } from "@/app/actions/auth";
 
 const initialState: AuthActionState = {};
 
 export function AdminLoginForm() {
   const [state, formAction, pending] = useActionState(loginAdminAction, initialState);
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <form action={formAction} className="grid gap-4">
@@ -40,12 +41,21 @@ export function AdminLoginForm() {
           <input
             id="admin-password"
             name="password"
-            type="password"
-            className="field pl-10"
+            type={showPassword ? "text" : "password"}
+            className="field pl-10 pr-11"
             placeholder="Sua senha"
             autoComplete="current-password"
             required
           />
+          <button
+            type="button"
+            onClick={() => setShowPassword((visible) => !visible)}
+            aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+            aria-pressed={showPassword}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-600"
+          >
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
         </div>
       </div>
 

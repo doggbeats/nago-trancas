@@ -8,6 +8,7 @@ import {
   CalendarDays,
   Clock3,
   ExternalLink,
+  Images,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -41,6 +42,7 @@ const NAV_ITEMS = [
   { label: "Agenda", href: "/admin/agenda", icon: CalendarDays },
   { label: "Agendamentos", href: "/admin/agendamentos", icon: CalendarCheck2 },
   { label: "Serviços", href: "/admin/servicos", icon: Sparkles },
+  { label: "Galeria", href: "/admin/galeria", icon: Images },
   { label: "Horários", href: "/admin/horarios", icon: Clock3 },
   { label: "Clientes", href: "/admin/clientes", icon: Users },
   { label: "Notificações", href: "/admin/notificacoes", icon: MessageCircle },
@@ -68,6 +70,10 @@ const TITLES: Record<string, { title: string; subtitle: string }> = {
     subtitle: "Todos os horários e status em um só lugar.",
   },
   "/admin/servicos": { title: "Serviços", subtitle: "Duração, preço e disponibilidade." },
+  "/admin/galeria": {
+    title: "Galeria",
+    subtitle: "Modelos de trança e fotos exibidas ao público.",
+  },
   "/admin/horarios": {
     title: "Horários e regras",
     subtitle: "Funcionamento, intervalos e bloqueios.",

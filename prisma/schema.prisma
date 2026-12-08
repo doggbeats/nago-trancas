@@ -61,6 +61,11 @@ enum RescheduleStatus {
   REJECTED
 }
 
+enum GalleryGender {
+  FEMININO
+  MASCULINO
+}
+
 model Establishment {
   id           String  @id @default(cuid())
   slug         String  @unique
@@ -94,6 +99,8 @@ model Establishment {
 
   users              User[]
   services           Service[]
+  galleryModels      GalleryModel[]
+  galleryPhotos      GalleryPhoto[]
   businessHours      BusinessHours[]
   blockedDates       BlockedDate[]
   blockedSlots       BlockedSlot[]
@@ -140,6 +147,42 @@ model Service {
   appointments  Appointment[]
 
   @@index([establishmentId, active, sortOrder])
+}
+
+model GalleryModel {
+  id              String  @id @default(cuid())
+  establishmentId String
+  name            String
+  sortOrder       Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  establishment Establishment  @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  photos        GalleryPhoto[]
+
+  @@index([establishmentId, sortOrder])
+}
+
+model GalleryPhoto {
+  id              String  @id @default(cuid())
+  establishmentId String
+  modelId         String
+  imageUrl        String?
+  imageData       Bytes?
+  imageMimeType   String?
+  alt             String?
+  gender          GalleryGender
+  active          Boolean @default(true)
+  sortOrder       Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  establishment Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  model         GalleryModel  @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index([establishmentId, modelId, sortOrder])
 }
 
 model BusinessHours {
