@@ -61,8 +61,7 @@ export const loginSchema = z.object({
     .toLowerCase()
     .refine(
       (value) =>
-        (value === "admin@local" && process.env.NODE_ENV !== "production") ||
-        z.string().email().safeParse(value).success,
+        value === "admin@local" || z.string().email().safeParse(value).success,
       "Informe um e-mail válido.",
     ),
   password: z.string().min(6, "Informe sua senha."),
