@@ -82,7 +82,8 @@ export async function loginAdminAction(
       email: user.email,
     });
     await setAdminSessionCookie(token);
-  } catch {
+  } catch (error) {
+    console.error("Erro ao iniciar sessão admin:", error);
     return { error: "Não foi possível iniciar sua sessão agora. Tente novamente." };
   }
 

@@ -27,7 +27,9 @@ function getSecret(): Uint8Array {
 }
 
 function cookieSecure(): boolean {
-  return process.env.SESSION_COOKIE_SECURE === "true" || process.env.NODE_ENV === "production";
+  if (process.env.SESSION_COOKIE_SECURE === "false") return false;
+  if (process.env.SESSION_COOKIE_SECURE === "true") return true;
+  return process.env.NODE_ENV === "production";
 }
 
 export type AdminSession = {
