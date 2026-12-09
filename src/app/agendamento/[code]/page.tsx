@@ -39,9 +39,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ConfirmationPage({ params, searchParams }: Params) {
-  const { code } = await params;
-  const { novo } = await searchParams;
-  const appointment = await getAppointmentByCode(code.toUpperCase());
+  const [{ code }, { novo }] = await Promise.all([params, searchParams]);
+  const [appointment, adminSession] = await Promise.all([
+    getAppointmentByCode(code.toUpperCase()),
+    getAdminSession(),
+  ]);
   if (!appointment) notFound();
 
   const tenant = appointment.establishment;
@@ -49,7 +51,7 @@ export default async function ConfirmationPage({ params, searchParams }: Params)
   const isNew = novo === "1";
   const isPending = appointment.status === "PENDING";
   const isCancelled = appointment.status === "CANCELLED";
-  const isAdmin = Boolean(await getAdminSession());
+  const isAdmin = Boolean(adminSession);
 
   const title = isCancelled
     ? "Agendamento cancelado"

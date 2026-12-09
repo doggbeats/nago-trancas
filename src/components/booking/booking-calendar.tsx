@@ -79,7 +79,7 @@ export function BookingCalendar({
             onClick={() => changeMonth(-1)}
             disabled={!canPrev || loading}
             aria-label="Mês anterior"
-            className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white text-ink transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-35"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white text-ink transition active:scale-95 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -88,7 +88,7 @@ export function BookingCalendar({
             onClick={() => changeMonth(1)}
             disabled={!canNext || loading}
             aria-label="Próximo mês"
-            className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white text-ink transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-35"
+            className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-white text-ink transition active:scale-95 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -127,7 +127,7 @@ export function BookingCalendar({
               }${isSelected ? ", selecionado" : ""}`}
               aria-pressed={isSelected}
               className={cn(
-                "relative flex h-11 flex-col items-center justify-center rounded-xl text-[13px] font-semibold transition-all duration-200 sm:h-12 sm:text-sm",
+                "relative flex h-11 flex-col items-center justify-center rounded-xl text-[13px] font-semibold transition-all duration-200 active:scale-95 sm:h-12 sm:text-sm",
                 isSelected
                   ? "text-white shadow-[0_10px_20px_-10px_rgba(74,50,34,0.65)]"
                   : available

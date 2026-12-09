@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ArrowDown, Camera, Clock3, MapPin, Sparkles } from "lucide-react";
 import { StoreLogo } from "@/components/brand/store-logo";
 import { BookingCalendar } from "@/components/booking/booking-calendar";
-import { BookingDialog } from "@/components/booking/booking-dialog";
 import { ServicePicker } from "@/components/booking/service-picker";
 import { TimeSlotGrid } from "@/components/booking/time-slot-grid";
 import type { AvailabilitySlot, MonthAvailability } from "@/lib/availability";
@@ -18,6 +18,23 @@ import {
   minutesToTime,
   type DateKey,
 } from "@/lib/time";
+
+const BookingDialog = dynamic(
+  () => import("@/components/booking/booking-dialog").then((module) => module.BookingDialog),
+  {
+    loading: () => (
+      <div
+        role="status"
+        aria-live="polite"
+        className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 sm:items-center sm:p-6"
+      >
+        <div className="w-full max-w-xl rounded-t-[28px] bg-white px-6 py-8 text-center text-sm font-medium text-muted shadow-float sm:rounded-[28px]">
+          Preparando confirmação…
+        </div>
+      </div>
+    ),
+  },
+);
 
 type BookingExperienceProps = {
   data: PublicBookingData;
@@ -199,20 +216,25 @@ export function BookingExperience({ data }: BookingExperienceProps) {
   return (
     <div id="agendar" className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 sm:pt-7 lg:pt-10">
       <header className="relative animate-rise flex flex-col items-center overflow-hidden rounded-[30px] border border-line bg-white/85 px-5 pb-7 pt-7 text-center shadow-card backdrop-blur-sm sm:px-10 sm:pb-10 sm:pt-9">
-        <div className="relative animate-scale-in">
+        <div className="group relative animate-scale-in">
           <span
             aria-hidden
-            className="absolute -inset-3 rounded-full border border-dashed border-brand/25 sm:-inset-4"
+            className="absolute -inset-3 rounded-full border border-dashed border-brand/25 transition-all duration-500 ease-out group-hover:-inset-5 group-hover:rotate-12 group-hover:border-brand/40 sm:-inset-4 sm:group-hover:-inset-6"
           />
-          <span aria-hidden className="absolute -inset-6 rounded-full border border-brand/10" />
-          <StoreLogo
-            name={tenant.name}
-            logoUrl={tenant.logoUrl}
-            primaryColor={tenant.primaryColor}
-            secondaryColor={tenant.secondaryColor}
-            softColor={tenant.softColor}
-            size="xl"
+          <span
+            aria-hidden
+            className="absolute -inset-6 rounded-full border border-brand/10 transition-all duration-500 ease-out group-hover:-inset-8 group-hover:scale-105 group-hover:border-brand/25 group-hover:shadow-[0_0_0_10px_rgba(122,82,48,0.05)]"
           />
+          <div className="transition-all duration-500 ease-out will-change-transform group-hover:scale-[1.06] group-hover:-rotate-3 group-hover:[filter:drop-shadow(0_18px_28px_rgba(74,45,22,0.22))]">
+            <StoreLogo
+              name={tenant.name}
+              logoUrl={tenant.logoUrl}
+              primaryColor={tenant.primaryColor}
+              secondaryColor={tenant.secondaryColor}
+              softColor={tenant.softColor}
+              size="xl"
+            />
+          </div>
         </div>
 
         <h1

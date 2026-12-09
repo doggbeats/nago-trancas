@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
@@ -14,12 +15,12 @@ export const publicTenantInclude = {
 
 export type PublicTenant = Awaited<ReturnType<typeof getTenantBySlug>>;
 
-export async function getTenantBySlug(slug: string) {
+export const getTenantBySlug = cache(async (slug: string) => {
   return prisma.establishment.findUnique({
     where: { slug },
     include: publicTenantInclude,
   });
-}
+});
 
 export async function requireTenantBySlug(slug: string) {
   const tenant = await getTenantBySlug(slug);
@@ -27,7 +28,7 @@ export async function requireTenantBySlug(slug: string) {
   return tenant;
 }
 
-export async function getDefaultTenant() {
+export const getDefaultTenant = cache(async () => {
   const configured = process.env.DEFAULT_TENANT_SLUG;
   if (configured) {
     const tenant = await getTenantBySlug(configured);
@@ -37,7 +38,7 @@ export async function getDefaultTenant() {
     orderBy: [{ isDemo: "desc" }, { createdAt: "asc" }],
     include: publicTenantInclude,
   });
-}
+});
 
 /** Remove dados que não devem chegar ao navegador do visitante. */
 export function toPublicTenant(tenant: NonNullable<PublicTenant>) {

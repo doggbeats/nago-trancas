@@ -121,7 +121,6 @@ export function CardCarousel({
                     src={image.src}
                     alt={image.alt}
                     fill
-                    unoptimized
                     loading={index === 0 ? "eager" : "lazy"}
                     sizes="(max-width: 640px) 76vw, 320px"
                     className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"

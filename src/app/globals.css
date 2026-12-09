@@ -10,6 +10,20 @@
   --color-canvas: #f6efe6;
   --color-line: #e8dccd;
 
+  /* shadcn/ui tokens mapped to project theme */
+  --color-background: #f6efe6;
+  --color-foreground: #2f2219;
+  --color-border: #e8dccd;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #2f2219;
+  --color-muted-foreground: #7b6a5b;
+  --color-accent: #f3e9dd;
+  --color-accent-foreground: #2f2219;
+  --color-ring: #7a5230;
+  --color-primary: #7a5230;
+  --color-primary-foreground: #ffffff;
+  --color-input: #e8dccd;
+
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-montserrat), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -259,6 +273,10 @@ textarea {
 }
 
 @media (max-width: 640px) {
+  .bg-wallpaper {
+    background-attachment: scroll, scroll, scroll;
+  }
+
   .gallery-carousel {
     height: 360px;
   }

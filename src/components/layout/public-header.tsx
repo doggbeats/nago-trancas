@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Camera, LockKeyhole } from "lucide-react";
+import { Camera, LockKeyhole, UserRound } from "lucide-react";
 import { StoreLogo } from "@/components/brand/store-logo";
+import DirectionalMenu, { type DirectionalMenuItem } from "@/components/ui/directional-menu";
 
 type PublicDesktopHeaderProps = {
   tenant: {
@@ -18,21 +19,50 @@ type PublicDesktopHeaderProps = {
 export function PublicDesktopHeader({ tenant }: PublicDesktopHeaderProps) {
   const basePath = `/b/${tenant.slug}`;
 
+  const items: DirectionalMenuItem[] = [
+    { label: "Início", href: basePath },
+    { label: "Galeria", href: `${basePath}/galeria` },
+    { label: "Horários", href: `${basePath}/contato` },
+    { label: "Contatos", href: `${basePath}/contato` },
+  ];
+
+  const logo = (
+    <Link href={basePath} className="flex items-center gap-3" aria-label={`Página inicial de ${tenant.name}`}>
+      <StoreLogo
+        name={tenant.name}
+        logoUrl={tenant.logoUrl}
+        primaryColor={tenant.primaryColor}
+        secondaryColor={tenant.secondaryColor}
+        softColor={tenant.softColor}
+        size="sm"
+      />
+      <span className="font-display text-lg font-semibold tracking-tight text-ink">{tenant.name}</span>
+    </Link>
+  );
+
+  const actions = (
+    <Link
+      href="/admin"
+      aria-label="Entrar"
+      title="Entrar"
+      className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-muted transition hover:border-brand/30 hover:bg-brand-soft hover:text-brand"
+    >
+      <UserRound className="h-[18px] w-[18px]" />
+    </Link>
+  );
+
   return (
-    <header className="sticky top-0 z-30 hidden border-b border-line/80 bg-white/85 backdrop-blur-xl lg:block">
-      <div className="mx-auto flex h-[74px] max-w-6xl items-center gap-8 px-6">
-        <Link href={basePath} className="flex items-center gap-3">
-          <StoreLogo name={tenant.name} logoUrl={tenant.logoUrl} primaryColor={tenant.primaryColor} secondaryColor={tenant.secondaryColor} softColor={tenant.softColor} size="md" />
-          <span className="font-display text-lg font-semibold tracking-tight">{tenant.name}</span>
-        </Link>
-        <nav aria-label="Navegação principal" className="ml-auto flex items-center gap-1 text-sm font-semibold text-muted">
-          <Link href={basePath} className="rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink">Início</Link>
-          <Link href={`${basePath}/galeria`} className="rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink">Galeria</Link>
-          <Link href={`${basePath}/contato`} className="rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink">Contatos</Link>
-          <Link href="/admin" className="rounded-xl px-3.5 py-2 transition hover:bg-zinc-100 hover:text-ink">Entrar</Link>
-        </nav>
-      </div>
-    </header>
+    <div className="hidden lg:block">
+      <DirectionalMenu
+        items={items}
+        logo={logo}
+        actions={actions}
+        activeColor={tenant.primaryColor}
+        inactiveColor="#6b7280"
+        panelGap={16}
+        className="border-line/80 bg-white/90 backdrop-blur-xl"
+      />
+    </div>
   );
 }
 
@@ -45,7 +75,7 @@ export function PublicFooter({ tenant }: PublicDesktopHeaderProps) {
           <Link href="/admin/login" className="inline-flex items-center gap-1.5 transition hover:text-ink"><LockKeyhole className="h-3.5 w-3.5" />Área do estabelecimento</Link>
           {tenant.instagram ? <a href={`https://instagram.com/${tenant.instagram.replace("@", "")}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 transition hover:text-ink"><Camera className="h-3.5 w-3.5" />{tenant.instagram}</a> : null}
         </div>
-        <p className="text-xs text-zinc-400">Agenda Studio · {new Date().getFullYear()}</p>
+        <p className="text-xs text-zinc-400">Agenda Studio © {new Date().getFullYear()}</p>
       </div>
     </footer>
   );

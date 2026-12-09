@@ -184,7 +184,7 @@ export default async function ContactPage({ params }: Params) {
               </a>
             ) : null}
 
-            <div className="flex items-start gap-4 rounded-2xl border border-line bg-white p-4">
+            <div id="horarios" className="flex items-start gap-4 rounded-2xl border border-line bg-white p-4 scroll-mt-24">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
                 <Clock3 className="h-5 w-5" />
               </span>

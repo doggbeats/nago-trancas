@@ -85,7 +85,7 @@ export function TimeSlotGrid({
                 aria-label={`${slot.time}${slot.available ? " disponível" : " indisponível"}`}
                 aria-pressed={selected}
                 className={cn(
-                  "group relative flex h-12 items-center justify-center gap-1.5 rounded-xl border text-[14px] font-bold transition-all duration-200",
+                  "group relative flex h-12 items-center justify-center gap-1.5 rounded-xl border text-[14px] font-bold transition-all duration-200 active:scale-95",
                   selected
                     ? "border-transparent text-white shadow-[0_10px_24px_-12px_rgba(74,50,34,0.6)]"
                     : slot.available
