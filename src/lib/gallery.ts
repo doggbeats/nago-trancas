@@ -76,16 +76,18 @@ export async function getGalleryImages(establishmentId: string): Promise<Gallery
     },
   });
 
+  const fallback = studioGalleryImages.map(({ src, alt, model, gender }) => ({
+    src,
+    alt,
+    model,
+    gender,
+  }));
+
   if (models.length === 0) {
-    return studioGalleryImages.map(({ src, alt, model, gender }) => ({
-      src,
-      alt,
-      model,
-      gender,
-    }));
+    return fallback;
   }
 
-  return models.flatMap((model) =>
+  const fromDb = models.flatMap((model) =>
     model.photos.map((photo) => ({
       src: galleryPhotoSrc(photo),
       alt: photo.alt || `${model.name} — trabalho do estúdio`,
@@ -93,4 +95,6 @@ export async function getGalleryImages(establishmentId: string): Promise<Gallery
       gender: GENDER_FROM_DB[photo.gender],
     })),
   );
+
+  return fromDb.length > 0 ? fromDb : fallback;
 }
